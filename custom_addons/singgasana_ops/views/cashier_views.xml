@@ -1,0 +1,178 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_session_tree" model="ir.ui.view">
+        <field name="name">ss.session.tree</field>
+        <field name="model">ss.cash.session</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="cashier_id"/>
+                <field name="ticket_count"/>
+                <field name="total"/>
+                <field name="cash_total"/>
+                <field name="cash_received"/>
+                <field name="difference"/>
+                <field name="state" widget="badge" decoration-success="state == 'matched'" decoration-warning="state == 'closed'" decoration-danger="state == 'difference'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_session_search" model="ir.ui.view">
+        <field name="name">ss.session.search</field>
+        <field name="model">ss.cash.session</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="cashier_id"/>
+                <filter name="needs_check" string="Perlu diperiksa" domain="[('state','=','closed')]"/>
+                <filter name="date" string="Tanggal" date="date"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_session_form" model="ir.ui.view">
+        <field name="name">ss.session.form</field>
+        <field name="model">ss.cash.session</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_sale" type="object" string="Jual tiket" class="btn-primary" invisible="state != 'open'" groups="singgasana_ops.group_cashier,singgasana_ops.group_manager"/>
+                    <button name="action_close" type="object" string="Tutup sesi" invisible="state != 'open'" confirm="Tutup sesi? Transaksi baru tidak dapat ditambahkan setelah sesi ditutup." groups="singgasana_ops.group_cashier,singgasana_ops.group_manager"/>
+                    <button name="action_check" type="object" string="Sahkan pencocokan" class="btn-primary" invisible="state != 'closed'" groups="singgasana_ops.group_finance,singgasana_ops.group_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,closed,matched"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <div class="text-muted">KASIR KOLAM RENANG</div>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Sesi kasir">
+                            <field name="date"/>
+                            <field name="cashier_id"/>
+                            <field name="ticket_count"/>
+                        </group>
+                        <group string="Total menurut sistem">
+                            <field name="total"/>
+                            <field name="cash_total"/>
+                            <field name="noncash_total"/>
+                        </group>
+                    </group>
+                    <group string="Pencocokan tunai">
+                        <field name="cash_received" readonly="state != 'open'"/>
+                        <field name="difference"/>
+                        <field name="notes"/>
+                        <field name="checker_id"/>
+                    </group>
+                    <notebook>
+                        <page string="Transaksi dalam sesi">
+                            <field name="sale_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                    <field name="currency_id" invisible="1"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_sessions" model="ir.actions.act_window">
+        <field name="name">Sesi kasir &amp; rekap harian</field>
+        <field name="res_model">ss.cash.session</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_ticket_sale_tree" model="ir.ui.view">
+        <field name="name">ss.ticket_sale.tree</field>
+        <field name="model">ss.ticket.sale</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="session_id"/>
+                <field name="cashier_id"/>
+                <field name="method"/>
+                <field name="ticket_count"/>
+                <field name="total" sum="Total penjualan"/>
+                <field name="offline_note_id"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_ticket_sale_search" model="ir.ui.view">
+        <field name="name">ss.ticket_sale.search</field>
+        <field name="model">ss.ticket.sale</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="session_id"/>
+                <field name="offline_note_id"/>
+                <filter name="date" string="Tanggal" date="date"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_ticket_sale_form" model="ir.ui.view">
+        <field name="name">ss.ticket_sale.form</field>
+        <field name="model">ss.ticket.sale</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_receipt" type="object" string="Cetak bukti transaksi" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Transaksi tiket kolam">
+                            <field name="session_id"/>
+                            <field name="date"/>
+                            <field name="cashier_id"/>
+                        </group>
+                        <group string="Pembayaran">
+                            <field name="method"/>
+                            <field name="offline_note_id"/>
+                        </group>
+                    </group>
+                    <field name="line_ids"/>
+                    <group class="oe_subtotal_footer">
+                        <field name="ticket_count"/>
+                        <field name="total"/>
+                    </group>
+                    <field name="currency_id" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ticket_sales" model="ir.actions.act_window">
+        <field name="name">Penjualan tiket kolam</field>
+        <field name="res_model">ss.ticket.sale</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_ticket_line_tree" model="ir.ui.view">
+        <field name="name">ss.ticket_line.tree</field>
+        <field name="model">ss.ticket.line</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="ticket_type_id"/>
+                <field name="quantity"/>
+                <field name="price"/>
+                <field name="subtotal"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="rule_registration_bookings" model="ir.rule">
+        <field name="name">registration_bookings</field>
+        <field name="model_id" ref="model_ss_reservation"/>
+        <field name="domain_force">[('kind','=','booking')]</field>
+        <field name="groups" eval="[(4, ref('group_registration'))]"/>
+    </record>
+    <record id="rule_marketing_events" model="ir.rule">
+        <field name="name">marketing_events</field>
+        <field name="model_id" ref="model_ss_reservation"/>
+        <field name="domain_force">[('kind','=','event')]</field>
+        <field name="groups" eval="[(4, ref('group_marketing'))]"/>
+    </record>
+    <record id="rule_cafe_approved_events" model="ir.rule">
+        <field name="name">cafe_approved_events</field>
+        <field name="model_id" ref="model_ss_reservation"/>
+        <field name="domain_force">[('kind','=','event'),('state','in',['confirmed','done'])]</field>
+        <field name="groups" eval="[(4, ref('group_cafe'))]"/>
+    </record>
+    <record id="rule_supervisor_schedule" model="ir.rule">
+        <field name="name">supervisor_schedule</field>
+        <field name="model_id" ref="model_ss_reservation"/>
+        <field name="domain_force">['|',('kind','=','booking'),'&amp;',('kind','=','event'),('state','in',['confirmed','done'])]</field>
+        <field name="groups" eval="[(4, ref('group_supervisor'))]"/>
+    </record>
+    <record id="rule_manager_all_reservations" model="ir.rule">
+        <field name="name">manager_all_reservations</field>
+        <field name="model_id" ref="model_ss_reservation"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_manager'))]"/>
+    </record>
+    <record id="rule_administration_all_reservations" model="ir.rule">
+        <field name="name">administration_all_reservations</field>
+        <field name="model_id" ref="model_ss_reservation"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_administration'))]"/>
+    </record>
+    <record id="rule_finance_all_reservations" model="ir.rule">
+        <field name="name">finance_all_reservations</field>
+        <field name="model_id" ref="model_ss_reservation"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_finance'))]"/>
+    </record>
+    <record id="rule_cashier_own_cash_session" model="ir.rule">
+        <field name="name">cashier_own_cash_session</field>
+        <field name="model_id" ref="model_ss_cash_session"/>
+        <field name="domain_force">[('cashier_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_cashier'))]"/>
+    </record>
+    <record id="rule_manager_all_cash_session" model="ir.rule">
+        <field name="name">manager_all_cash_session</field>
+        <field name="model_id" ref="model_ss_cash_session"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_manager'))]"/>
+    </record>
+    <record id="rule_finance_all_cash_session" model="ir.rule">
+        <field name="name">finance_all_cash_session</field>
+        <field name="model_id" ref="model_ss_cash_session"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_finance'))]"/>
+    </record>
+    <record id="rule_supervisor_all_cash_session" model="ir.rule">
+        <field name="name">supervisor_all_cash_session</field>
+        <field name="model_id" ref="model_ss_cash_session"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_supervisor'))]"/>
+    </record>
+    <record id="rule_cashier_own_ticket_sale" model="ir.rule">
+        <field name="name">cashier_own_ticket_sale</field>
+        <field name="model_id" ref="model_ss_ticket_sale"/>
+        <field name="domain_force">[('cashier_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_cashier'))]"/>
+    </record>
+    <record id="rule_manager_all_ticket_sale" model="ir.rule">
+        <field name="name">manager_all_ticket_sale</field>
+        <field name="model_id" ref="model_ss_ticket_sale"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_manager'))]"/>
+    </record>
+    <record id="rule_finance_all_ticket_sale" model="ir.rule">
+        <field name="name">finance_all_ticket_sale</field>
+        <field name="model_id" ref="model_ss_ticket_sale"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_finance'))]"/>
+    </record>
+    <record id="rule_supervisor_all_ticket_sale" model="ir.rule">
+        <field name="name">supervisor_all_ticket_sale</field>
+        <field name="model_id" ref="model_ss_ticket_sale"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_supervisor'))]"/>
+    </record>
+    <record id="rule_cashier_own_ticket_line" model="ir.rule">
+        <field name="name">cashier_own_ticket_line</field>
+        <field name="model_id" ref="model_ss_ticket_line"/>
+        <field name="domain_force">[('sale_id.cashier_id','=',user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_cashier'))]"/>
+    </record>
+    <record id="rule_manager_all_ticket_line" model="ir.rule">
+        <field name="name">manager_all_ticket_line</field>
+        <field name="model_id" ref="model_ss_ticket_line"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_manager'))]"/>
+    </record>
+    <record id="rule_finance_all_ticket_line" model="ir.rule">
+        <field name="name">finance_all_ticket_line</field>
+        <field name="model_id" ref="model_ss_ticket_line"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_finance'))]"/>
+    </record>
+    <record id="rule_supervisor_all_ticket_line" model="ir.rule">
+        <field name="name">supervisor_all_ticket_line</field>
+        <field name="model_id" ref="model_ss_ticket_line"/>
+        <field name="domain_force">[(1,"=",1)]</field>
+        <field name="groups" eval="[(4, ref('group_supervisor'))]"/>
+    </record>
+</odoo>

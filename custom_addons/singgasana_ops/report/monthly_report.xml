@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="action_monthly_pdf" model="ir.actions.report">
+        <field name="name">Rekap operasional bulanan</field>
+        <field name="model">ss.monthly.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">singgasana_ops.monthly_pdf</field>
+        <field name="print_report_name">'Rekap Singgasana - %s' % object.name</field>
+    </record>
+    <template id="monthly_pdf">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <h2>Singgasana Sports &amp; Recreation Centre</h2>
+                        <h3>Rekap Operasional • <span t-field="o.name"/>
+                        </h3>
+                        <p>Booking: <span t-field="o.booking_count"/> · Pembatalan: <span t-field="o.cancelled_count"/> · Acara: <span t-field="o.event_count"/> · Tiket: <span t-field="o.ticket_count"/>
+                        </p>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Layanan</th>
+                                    <th>Booking</th>
+                                    <th>Acara</th>
+                                    <th>Pembatalan</th>
+                                    <th>Tiket</th>
+                                    <th class="text-end">Penerimaan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td>
+                                        <span t-field="line.service"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.bookings"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.events"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.cancellations"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.tickets"/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-field="line.revenue"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p>Total penerimaan: <strong t-field="o.revenue"/>
+                        </p>
+                        <p>Sisa tagihan reservasi: <strong t-field="o.outstanding"/>
+                        </p>
+                        <p class="text-muted">Penerimaan dihitung berdasarkan tanggal pembayaran; booking dan tiket berdasarkan tanggal layanan/transaksi. Seluruh waktu menggunakan WIB (UTC+7).</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="action_ticket_receipt" model="ir.actions.report">
+        <field name="name">Bukti penjualan tiket kolam</field>
+        <field name="model">ss.ticket.sale</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">singgasana_ops.ticket_receipt</field>
+        <field name="print_report_name">'Tiket - %s' % object.name</field>
+    </record>
+    <template id="ticket_receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.basic_layout">
+                    <div class="page">
+                        <h2>Singgasana SRC • Tiket Kolam</h2>
+                        <h3 t-field="o.name"/>
+                        <p>
+                            <span t-field="o.date"/> · Kasir: <span t-field="o.cashier_id"/> · <span t-field="o.method"/>
+                        </p>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Jenis tiket</th>
+                                    <th>Jumlah</th>
+                                    <th>Harga satuan</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.line_ids" t-as="line">
+                                    <td>
+                                        <span t-field="line.ticket_type_id"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.quantity"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.price"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="line.subtotal"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <h3>Total: <span t-field="o.total"/>
+                        </h3>
+                        <p>Terima kasih. Selamat menikmati fasilitas Singgasana.</p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

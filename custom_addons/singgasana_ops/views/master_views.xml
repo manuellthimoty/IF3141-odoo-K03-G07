@@ -1,0 +1,508 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_customer_tree" model="ir.ui.view">
+        <field name="name">ss.customer.tree</field>
+        <field name="model">ss.customer</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="institution"/>
+                <field name="member_status"/>
+                <field name="booking_count"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_customer_search" model="ir.ui.view">
+        <field name="name">ss.customer.search</field>
+        <field name="model">ss.customer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="institution"/>
+                <separator/>
+                <filter name="archived" string="Diarsipkan" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_customer_form" model="ir.ui.view">
+        <field name="name">ss.customer.form</field>
+        <field name="model">ss.customer</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_restore" type="object" string="Pulihkan data" class="btn-primary" invisible="active" groups="singgasana_ops.group_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_history" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="booking_count" widget="statinfo" string="Booking 3 bulan"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nama pelanggan"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Identitas pelanggan">
+                            <field name="phone"/>
+                            <field name="email"/>
+                            <field name="institution"/>
+                        </group>
+                        <group string="Keanggotaan">
+                            <field name="member_status"/>
+                            <field name="notes"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Membership">
+                            <field name="membership_ids"/>
+                        </page>
+                        <page string="Riwayat booking &amp; pembatalan">
+                            <field name="reservation_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_customers" model="ir.actions.act_window">
+        <field name="name">Pelanggan &amp; member</field>
+        <field name="res_model">ss.customer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_facility_tree" model="ir.ui.view">
+        <field name="name">ss.facility.tree</field>
+        <field name="model">ss.facility</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="capacity"/>
+                <field name="rate" widget="monetary"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_facility_search" model="ir.ui.view">
+        <field name="name">ss.facility.search</field>
+        <field name="model">ss.facility</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="category"/>
+                <separator/>
+                <filter name="archived" string="Diarsipkan" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_facility_form" model="ir.ui.view">
+        <field name="name">ss.facility.form</field>
+        <field name="model">ss.facility</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_restore" type="object" string="Pulihkan data" class="btn-primary" invisible="active" groups="singgasana_ops.group_manager"/>
+                    <button name="action_schedule" type="object" string="Lihat jadwal" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Fasilitas">
+                            <field name="category"/>
+                            <field name="capacity"/>
+                        </group>
+                        <group string="Tarif &amp; keterangan">
+                            <field name="rate"/>
+                            <field name="description"/>
+                        </group>
+                    </group>
+                    <field name="currency_id" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_facilities" model="ir.actions.act_window">
+        <field name="name">Fasilitas &amp; tarif</field>
+        <field name="res_model">ss.facility</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_membership_tree" model="ir.ui.view">
+        <field name="name">ss.membership.tree</field>
+        <field name="model">ss.membership</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="customer_id"/>
+                <field name="facility_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="schedule"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_membership_search" model="ir.ui.view">
+        <field name="name">ss.membership.search</field>
+        <field name="model">ss.membership</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="customer_id"/>
+                <field name="facility_id"/>
+                <filter name="active_members" string="Aktif" domain="[('state','=','active')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_membership_form" model="ir.ui.view">
+        <field name="name">ss.membership.form</field>
+        <field name="model">ss.membership</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header/>
+                <sheet>
+                    <group>
+                        <group string="Pelanggan &amp; jadwal tetap">
+                            <field name="customer_id"/>
+                            <field name="facility_id"/>
+                            <field name="schedule"/>
+                        </group>
+                        <group string="Periode membership">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_memberships" model="ir.actions.act_window">
+        <field name="name">Membership</field>
+        <field name="res_model">ss.membership</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_supplier_tree" model="ir.ui.view">
+        <field name="name">ss.supplier.tree</field>
+        <field name="model">ss.supplier</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="contact"/>
+                <field name="phone"/>
+                <field name="category"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_supplier_search" model="ir.ui.view">
+        <field name="name">ss.supplier.search</field>
+        <field name="model">ss.supplier</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="category"/>
+                <separator/>
+                <filter name="archived" string="Diarsipkan" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_supplier_form" model="ir.ui.view">
+        <field name="name">ss.supplier.form</field>
+        <field name="model">ss.supplier</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_restore" type="object" string="Pulihkan data" class="btn-primary" invisible="active" groups="singgasana_ops.group_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_history" type="object" string="Riwayat pengadaan" class="oe_stat_button" icon="fa-history"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Kontak supplier">
+                            <field name="contact"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                        <group string="Kategori &amp; penawaran">
+                            <field name="category"/>
+                            <field name="notes"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Riwayat pengadaan">
+                            <field name="purchase_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_suppliers" model="ir.actions.act_window">
+        <field name="name">Supplier &amp; riwayat</field>
+        <field name="res_model">ss.supplier</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_item_tree" model="ir.ui.view">
+        <field name="name">ss.item.tree</field>
+        <field name="model">ss.item</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="unit"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_item_search" model="ir.ui.view">
+        <field name="name">ss.item.search</field>
+        <field name="model">ss.item</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <separator/>
+                <filter name="archived" string="Diarsipkan" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_item_form" model="ir.ui.view">
+        <field name="name">ss.item.form</field>
+        <field name="model">ss.item</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_restore" type="object" string="Pulihkan data" class="btn-primary" invisible="active" groups="singgasana_ops.group_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group string="">
+                        <field name="name"/>
+                        <field name="unit"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_item" model="ir.actions.act_window">
+        <field name="name">Barang pengadaan</field>
+        <field name="res_model">ss.item</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_ticket_type_tree" model="ir.ui.view">
+        <field name="name">ss.ticket_type.tree</field>
+        <field name="model">ss.ticket.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="price"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_ticket_type_search" model="ir.ui.view">
+        <field name="name">ss.ticket_type.search</field>
+        <field name="model">ss.ticket.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <separator/>
+                <filter name="archived" string="Diarsipkan" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_ticket_type_form" model="ir.ui.view">
+        <field name="name">ss.ticket_type.form</field>
+        <field name="model">ss.ticket.type</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_restore" type="object" string="Pulihkan data" class="btn-primary" invisible="active" groups="singgasana_ops.group_manager"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group string="">
+                        <field name="name"/>
+                        <field name="price"/>
+                    </group>
+                    <field name="currency_id" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ticket_type" model="ir.actions.act_window">
+        <field name="name">Jenis &amp; harga tiket</field>
+        <field name="res_model">ss.ticket.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_lead_tree" model="ir.ui.view">
+        <field name="name">ss.lead.tree</field>
+        <field name="model">ss.lead</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="contact"/>
+                <field name="phone"/>
+                <field name="source"/>
+                <field name="followup_date"/>
+                <field name="owner_id"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_lead_search" model="ir.ui.view">
+        <field name="name">ss.lead.search</field>
+        <field name="model">ss.lead</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="contact"/>
+                <field name="phone"/>
+                <field name="owner_id"/>
+                <filter name="followup_due" string="Perlu follow-up" domain="[('followup_date','&lt;=',context_today().strftime('%Y-%m-%d')),('state','not in',['won','lost'])]"/>
+                <separator/>
+                <filter name="archived" string="Diarsipkan" domain="[('active','=',False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_lead_form" model="ir.ui.view">
+        <field name="name">ss.lead.form</field>
+        <field name="model">ss.lead</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_restore" type="object" string="Pulihkan data" class="btn-primary" invisible="active" groups="singgasana_ops.group_manager"/>
+                    <button name="action_convert" type="object" string="Jadikan pelanggan" class="btn-primary" invisible="state in ['won','lost']"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,contacted,interested,won"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Diarsipkan" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Calon pelanggan">
+                            <field name="contact"/>
+                            <field name="phone"/>
+                            <field name="source"/>
+                        </group>
+                        <group string="Tindak lanjut">
+                            <field name="owner_id"/>
+                            <field name="followup_date"/>
+                            <field name="customer_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Riwayat komunikasi">
+                            <field name="followup_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="view_lead_kanban" model="ir.ui.view">
+        <field name="name">ss.lead.kanban</field>
+        <field name="model">ss.lead</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="contact"/>
+                <field name="followup_date"/>
+                <field name="owner_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <strong>
+                                <field name="name"/>
+                            </strong>
+                            <div>
+                                <field name="contact"/>
+                            </div>
+                            <div class="text-muted mt-2">Follow-up: <field name="followup_date"/>
+                            </div>
+                            <div class="mt-2">
+                                <field name="owner_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="action_leads" model="ir.actions.act_window">
+        <field name="name">Calon pelanggan &amp; follow-up</field>
+        <field name="res_model">ss.lead</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_followup_tree" model="ir.ui.view">
+        <field name="name">ss.followup.tree</field>
+        <field name="model">ss.followup</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="date"/>
+                <field name="user_id"/>
+                <field name="result"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

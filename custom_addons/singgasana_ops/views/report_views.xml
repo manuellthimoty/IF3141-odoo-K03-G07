@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_monthly_tree" model="ir.ui.view">
+        <field name="name">ss.monthly.tree</field>
+        <field name="model">ss.monthly.report</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="booking_count"/>
+                <field name="cancelled_count"/>
+                <field name="event_count"/>
+                <field name="ticket_count"/>
+                <field name="revenue"/>
+                <field name="outstanding"/>
+                <field name="generated_at"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_monthly_form" model="ir.ui.view">
+        <field name="name">ss.monthly.form</field>
+        <field name="model">ss.monthly.report</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_refresh" type="object" string="Hitung / perbarui rekap" class="btn-primary" groups="singgasana_ops.group_administration,singgasana_ops.group_manager"/>
+                    <button name="action_chart" type="object" string="Lihat grafik"/>
+                    <button name="action_print" type="object" string="Unduh rekap PDF"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <div class="text-muted">SINGGASANA SPORTS &amp; RECREATION CENTRE</div>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="period"/>
+                        <field name="generated_at"/>
+                    </group>
+                    <div class="ss_metrics">
+                        <div class="ss_metric">
+                            <span>BOOKING FASILITAS</span>
+                            <field name="booking_count"/>
+                        </div>
+                        <div class="ss_metric">
+                            <span>PEMBATALAN</span>
+                            <field name="cancelled_count"/>
+                        </div>
+                        <div class="ss_metric">
+                            <span>ACARA DISETUJUI</span>
+                            <field name="event_count"/>
+                        </div>
+                        <div class="ss_metric">
+                            <span>TIKET KOLAM</span>
+                            <field name="ticket_count"/>
+                        </div>
+                    </div>
+                    <group string="Keuangan periode ini">
+                        <field name="revenue"/>
+                        <field name="outstanding"/>
+                    </group>
+                    <separator string="Rekap per layanan"/>
+                    <field name="line_ids"/>
+                    <field name="currency_id" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_monthly_kanban" model="ir.ui.view">
+        <field name="name">ss.monthly.kanban</field>
+        <field name="model">ss.monthly.report</field>
+        <field name="arch" type="xml">
+            <kanban create="true">
+                <field name="name"/>
+                <field name="booking_count"/>
+                <field name="ticket_count"/>
+                <field name="revenue"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click ss_report_card">
+                            <div class="text-muted small mb-2">REKAP OPERASIONAL BULANAN</div>
+                            <h2>
+                                <field name="name"/>
+                            </h2>
+                            <div class="d-flex gap-5 mt-3 mb-3">
+                                <div>
+                                    <strong class="fs-3">
+                                        <field name="booking_count"/>
+                                    </strong>
+                                    <div>Booking fasilitas</div>
+                                </div>
+                                <div>
+                                    <strong class="fs-3">
+                                        <field name="ticket_count"/>
+                                    </strong>
+                                    <div>Tiket kolam</div>
+                                </div>
+                            </div>
+                            <div class="border-top pt-3">
+                                <field name="revenue" widget="monetary"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="action_monthly_reports" model="ir.actions.act_window">
+        <field name="name">Ringkasan &amp; rekap bulanan</field>
+        <field name="res_model">ss.monthly.report</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_monthly_line_tree" model="ir.ui.view">
+        <field name="name">ss.monthly_line.tree</field>
+        <field name="model">ss.monthly.line</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="service"/>
+                <field name="bookings"/>
+                <field name="events"/>
+                <field name="cancellations"/>
+                <field name="tickets"/>
+                <field name="revenue" sum="Total penerimaan"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_monthly_line_graph" model="ir.ui.view">
+        <field name="name">ss.monthly_line.graph</field>
+        <field name="model">ss.monthly.line</field>
+        <field name="arch" type="xml">
+            <graph string="Penerimaan per layanan" type="bar">
+                <field name="service"/>
+                <field name="revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_monthly_line_pivot" model="ir.ui.view">
+        <field name="name">ss.monthly_line.pivot</field>
+        <field name="model">ss.monthly.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Rekap operasional">
+                <field name="service" type="row"/>
+                <field name="bookings" type="measure"/>
+                <field name="events" type="measure"/>
+                <field name="cancellations" type="measure"/>
+                <field name="tickets" type="measure"/>
+                <field name="revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+</odoo>

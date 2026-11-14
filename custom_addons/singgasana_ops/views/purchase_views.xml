@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_purchase_tree" model="ir.ui.view">
+        <field name="name">ss.purchase.tree</field>
+        <field name="model">ss.purchase</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="supplier_id"/>
+                <field name="division"/>
+                <field name="requester_id"/>
+                <field name="total" sum="Total pengadaan"/>
+                <field name="state" widget="badge" decoration-success="state in ['approved','booked']" decoration-warning="state == 'pending'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_purchase_search" model="ir.ui.view">
+        <field name="name">ss.purchase.search</field>
+        <field name="model">ss.purchase</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="supplier_id"/>
+                <field name="division"/>
+                <filter name="pending" string="Menunggu persetujuan" domain="[('state','=','pending')]"/>
+                <filter name="date" string="Tanggal" date="date"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="supplier" string="Supplier" context="{'group_by':'supplier_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_purchase_form" model="ir.ui.view">
+        <field name="name">ss.purchase.form</field>
+        <field name="model">ss.purchase</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_submit" type="object" string="Ajukan pengadaan" class="btn-primary" invisible="state != 'draft'" groups="singgasana_ops.group_administration,singgasana_ops.group_marketing,singgasana_ops.group_cafe,singgasana_ops.group_manager"/>
+                    <button name="action_approve" type="object" string="Setujui pengadaan" class="btn-primary" invisible="state != 'pending'" groups="singgasana_ops.group_manager"/>
+                    <button name="action_reject" type="object" string="Tolak pengadaan" invisible="state != 'pending'" groups="singgasana_ops.group_manager"/>
+                    <button name="action_book" type="object" string="Catat transaksi akunting" class="btn-primary" invisible="state != 'approved'" groups="singgasana_ops.group_accountant,singgasana_ops.group_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,approved,booked"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Permintaan pengadaan">
+                            <field name="supplier_id"/>
+                            <field name="date"/>
+                            <field name="division"/>
+                            <field name="requester_id"/>
+                        </group>
+                        <group string="Persetujuan &amp; pembukuan">
+                            <field name="approver_id"/>
+                            <field name="accountant_id"/>
+                            <field name="booked_date"/>
+                            <field name="reference"/>
+                        </group>
+                    </group>
+                    <field name="line_ids" readonly="state != 'draft'"/>
+                    <group class="oe_subtotal_footer">
+                        <field name="total"/>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                        <field name="rejection_reason"/>
+                    </group>
+                    <field name="currency_id" invisible="1"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_purchases" model="ir.actions.act_window">
+        <field name="name">Penawaran &amp; permintaan pengadaan</field>
+        <field name="res_model">ss.purchase</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="action_purchase_approvals" model="ir.actions.act_window">
+        <field name="name">Persetujuan pengadaan</field>
+        <field name="res_model">ss.purchase</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state','=','pending')]</field>
+        <field name="context">{'create':False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_purchase_line_tree" model="ir.ui.view">
+        <field name="name">ss.purchase_line.tree</field>
+        <field name="model">ss.purchase.line</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="item_id"/>
+                <field name="unit"/>
+                <field name="quantity"/>
+                <field name="price"/>
+                <field name="subtotal"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_comparison_tree" model="ir.ui.view">
+        <field name="name">ss.comparison.tree</field>
+        <field name="model">ss.purchase.line</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="item_id"/>
+                <field name="supplier_id"/>
+                <field name="date"/>
+                <field name="quantity"/>
+                <field name="unit"/>
+                <field name="price"/>
+                <field name="subtotal"/>
+                <field name="state"/>
+                <field name="purchase_id"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_comparison_search" model="ir.ui.view">
+        <field name="name">ss.comparison.search</field>
+        <field name="model">ss.purchase.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="item_id"/>
+                <field name="supplier_id"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="item" string="Barang" context="{'group_by':'item_id'}"/>
+                    <filter name="supplier" string="Supplier" context="{'group_by':'supplier_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_price_comparison" model="ir.actions.act_window">
+        <field name="name">Riwayat &amp; perbandingan harga supplier</field>
+        <field name="res_model">ss.purchase.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_comparison_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+</odoo>

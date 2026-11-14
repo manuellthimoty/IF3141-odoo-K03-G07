@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+    <record id="seq_booking" model="ir.sequence">
+        <field name="name">Singgasana booking</field>
+        <field name="code">ss.booking</field>
+        <field name="prefix">BK/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_event" model="ir.sequence">
+        <field name="name">Singgasana event</field>
+        <field name="code">ss.event</field>
+        <field name="prefix">AC/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_payment" model="ir.sequence">
+        <field name="name">Singgasana payment</field>
+        <field name="code">ss.payment</field>
+        <field name="prefix">BYR/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_session" model="ir.sequence">
+        <field name="name">Singgasana session</field>
+        <field name="code">ss.session</field>
+        <field name="prefix">KSR/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_ticket" model="ir.sequence">
+        <field name="name">Singgasana ticket</field>
+        <field name="code">ss.ticket</field>
+        <field name="prefix">TKT/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_purchase" model="ir.sequence">
+        <field name="name">Singgasana purchase</field>
+        <field name="code">ss.purchase</field>
+        <field name="prefix">PGD/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

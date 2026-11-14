@@ -1,0 +1,3 @@
+<odoo>
+    <function model="ss.facility" name="initialize_currency"/>
+</odoo>

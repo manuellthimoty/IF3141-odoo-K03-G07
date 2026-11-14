@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <menuitem id="menu_root" name="Singgasana SRC" sequence="1" web_icon="singgasana_ops,static/description/icon.svg"/>
+    <menuitem id="menu_overview" name="Ringkasan" parent="menu_root" sequence="1" action="action_monthly_reports" groups="group_manager,group_director,group_administration"/>
+    <menuitem id="menu_reservation" name="Reservasi" parent="menu_root" sequence="2" groups="group_manager,group_registration,group_marketing,group_supervisor,group_cafe,group_administration,group_finance"/>
+    <menuitem id="menu_schedule" name="Jadwal &amp; ketersediaan" parent="menu_reservation" sequence="1" action="action_schedule" groups="group_manager,group_registration,group_marketing,group_supervisor"/>
+    <menuitem id="menu_bookings" name="Booking fasilitas" parent="menu_reservation" sequence="2" action="action_bookings" groups="group_manager,group_registration,group_supervisor,group_administration,group_finance"/>
+    <menuitem id="menu_events" name="Acara &amp; katering" parent="menu_reservation" sequence="3" action="action_events" groups="group_manager,group_marketing,group_administration,group_finance"/>
+    <menuitem id="menu_event_preparation" name="Persiapan acara" parent="menu_reservation" sequence="4" action="action_event_preparation" groups="group_manager,group_cafe,group_supervisor"/>
+    <menuitem id="menu_event_approvals" name="Persetujuan acara" parent="menu_reservation" sequence="5" action="action_event_approvals" groups="group_manager"/>
+    <menuitem id="menu_customers_root" name="Pelanggan" parent="menu_root" sequence="3" groups="group_manager,group_registration,group_administration,group_marketing"/>
+    <menuitem id="menu_customers" name="Pelanggan &amp; riwayat" parent="menu_customers_root" sequence="1" action="action_customers" groups="group_manager,group_registration,group_administration,group_marketing"/>
+    <menuitem id="menu_memberships" name="Membership" parent="menu_customers_root" sequence="2" action="action_memberships" groups="group_manager,group_registration,group_administration"/>
+    <menuitem id="menu_leads" name="Calon pelanggan &amp; follow-up" parent="menu_customers_root" sequence="3" action="action_leads" groups="group_manager,group_marketing"/>
+    <menuitem id="menu_finance_root" name="Pembayaran &amp; kasir" parent="menu_root" sequence="4" groups="group_manager,group_registration,group_cashier,group_administration,group_finance"/>
+    <menuitem id="menu_payment_status" name="Status tagihan pelanggan" parent="menu_finance_root" sequence="1" action="action_payment_status" groups="group_manager,group_registration,group_administration,group_finance"/>
+    <menuitem id="menu_payments" name="Penerimaan pembayaran" parent="menu_finance_root" sequence="2" action="action_payments" groups="group_manager,group_registration,group_administration,group_finance"/>
+    <menuitem id="menu_ticket_sales" name="Penjualan tiket kolam" parent="menu_finance_root" sequence="3" action="action_ticket_sales" groups="group_manager,group_cashier"/>
+    <menuitem id="menu_sessions" name="Sesi kasir &amp; rekap harian" parent="menu_finance_root" sequence="4" action="action_sessions" groups="group_manager,group_cashier,group_finance"/>
+    <menuitem id="menu_purchase_root" name="Pengadaan" parent="menu_root" sequence="5" groups="group_manager,group_administration,group_marketing,group_cafe,group_accountant"/>
+    <menuitem id="menu_purchases" name="Penawaran &amp; permintaan" parent="menu_purchase_root" sequence="1" action="action_purchases" groups="group_manager,group_administration,group_marketing,group_cafe,group_accountant"/>
+    <menuitem id="menu_purchase_approvals" name="Persetujuan pengadaan" parent="menu_purchase_root" sequence="2" action="action_purchase_approvals" groups="group_manager"/>
+    <menuitem id="menu_suppliers" name="Supplier &amp; riwayat" parent="menu_purchase_root" sequence="3" action="action_suppliers" groups="group_manager,group_administration,group_marketing,group_cafe,group_accountant"/>
+    <menuitem id="menu_price_comparison" name="Perbandingan harga" parent="menu_purchase_root" sequence="4" action="action_price_comparison" groups="group_manager,group_administration,group_accountant"/>
+    <menuitem id="menu_offline_notes" name="Catatan sementara" parent="menu_root" sequence="6" action="action_offline_notes" groups="group_manager,group_registration,group_cashier,group_supervisor"/>
+    <menuitem id="menu_configuration" name="Administrasi" parent="menu_root" sequence="7" groups="group_manager"/>
+    <menuitem id="menu_facilities" name="Fasilitas &amp; tarif" parent="menu_configuration" sequence="1" action="action_facilities" groups="group_manager"/>
+    <menuitem id="menu_ticket_type" name="Jenis tiket kolam" parent="menu_configuration" sequence="2" action="action_ticket_type" groups="group_manager"/>
+    <menuitem id="menu_item" name="Barang" parent="menu_configuration" sequence="3" action="action_item" groups="group_manager"/>
+    <menuitem id="menu_users" name="Akun pegawai &amp; keamanan" parent="menu_configuration" sequence="4" action="action_users" groups="group_manager"/>
+    <menuitem id="menu_groups" name="Grup hak akses" parent="menu_configuration" sequence="5" action="action_groups" groups="group_manager"/>
+    <menuitem id="menu_archive" name="Pemulihan arsip" parent="menu_configuration" sequence="8" groups="group_manager"/>
+    <menuitem id="menu_archived_customers" name="Pelanggan terarsip" parent="menu_archive" sequence="1" action="action_archived_customers" groups="group_manager"/>
+    <menuitem id="menu_archived_suppliers" name="Supplier terarsip" parent="menu_archive" sequence="2" action="action_archived_suppliers" groups="group_manager"/>
+    <menuitem id="menu_archived_facilities" name="Fasilitas terarsip" parent="menu_archive" sequence="3" action="action_archived_facilities" groups="group_manager"/>
+    <menuitem id="menu_archived_items" name="Barang terarsip" parent="menu_archive" sequence="4" action="action_archived_items" groups="group_manager"/>
+    <menuitem id="menu_archived_tickets" name="Jenis tiket terarsip" parent="menu_archive" sequence="5" action="action_archived_tickets" groups="group_manager"/>
+</odoo>

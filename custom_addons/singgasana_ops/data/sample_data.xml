@@ -1,0 +1,651 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+    <!-- Data fiktif untuk spesifikasi layar Milestone 4; akun contoh tanpa password. -->
+    <record id="sample_user_registration" model="res.users" context="{'no_reset_password':True}">
+        <field name="name">Nadia Pramesti (Contoh)</field>
+        <field name="login">registration@contoh.invalid</field>
+        <field name="ss_job_title">Registrasi</field>
+        <field name="tz">Asia/Bangkok</field>
+        <field name="groups_id" eval="[(6,0,[ref('group_registration')])]"/>
+    </record>
+    <record id="sample_user_cashier" model="res.users" context="{'no_reset_password':True}">
+        <field name="name">Raka Pratama (Contoh)</field>
+        <field name="login">cashier@contoh.invalid</field>
+        <field name="ss_job_title">Kasir Lobby</field>
+        <field name="tz">Asia/Bangkok</field>
+        <field name="groups_id" eval="[(6,0,[ref('group_cashier')])]"/>
+    </record>
+    <record id="sample_user_supervisor" model="res.users" context="{'no_reset_password':True}">
+        <field name="name">Dimas Saputra (Contoh)</field>
+        <field name="login">supervisor@contoh.invalid</field>
+        <field name="ss_job_title">Supervisor</field>
+        <field name="tz">Asia/Bangkok</field>
+        <field name="groups_id" eval="[(6,0,[ref('group_supervisor')])]"/>
+    </record>
+    <record id="sample_user_marketing" model="res.users" context="{'no_reset_password':True}">
+        <field name="name">Alya Putri (Contoh)</field>
+        <field name="login">marketing@contoh.invalid</field>
+        <field name="ss_job_title">Staff Marketing</field>
+        <field name="tz">Asia/Bangkok</field>
+        <field name="groups_id" eval="[(6,0,[ref('group_marketing')])]"/>
+    </record>
+    <record id="sample_user_cafe" model="res.users" context="{'no_reset_password':True}">
+        <field name="name">Sari Wulandari (Contoh)</field>
+        <field name="login">cafe@contoh.invalid</field>
+        <field name="ss_job_title">Cafe</field>
+        <field name="tz">Asia/Bangkok</field>
+        <field name="groups_id" eval="[(6,0,[ref('group_cafe')])]"/>
+    </record>
+    <record id="sample_user_manager" model="res.users" context="{'no_reset_password':True}">
+        <field name="name">Bagus Wijaya (Contoh)</field>
+        <field name="login">manager@contoh.invalid</field>
+        <field name="ss_job_title">Manager Umum</field>
+        <field name="tz">Asia/Bangkok</field>
+        <field name="groups_id" eval="[(6,0,[ref('group_manager')])]"/>
+    </record>
+    <record id="sample_user_director" model="res.users" context="{'no_reset_password':True}">
+        <field name="name">Dewi Anggraini (Contoh)</field>
+        <field name="login">director@contoh.invalid</field>
+        <field name="ss_job_title">Direktur</field>
+        <field name="tz">Asia/Bangkok</field>
+        <field name="groups_id" eval="[(6,0,[ref('group_director')])]"/>
+    </record>
+    <record id="sample_user_administration" model="res.users" context="{'no_reset_password':True}">
+        <field name="name">Intan Permata (Contoh)</field>
+        <field name="login">administration@contoh.invalid</field>
+        <field name="ss_job_title">Staff Administrasi &amp; Pembukuan</field>
+        <field name="tz">Asia/Bangkok</field>
+        <field name="groups_id" eval="[(6,0,[ref('group_administration')])]"/>
+    </record>
+    <record id="sample_user_finance" model="res.users" context="{'no_reset_password':True}">
+        <field name="name">Fajar Hidayat (Contoh)</field>
+        <field name="login">finance@contoh.invalid</field>
+        <field name="ss_job_title">Staff Keuangan</field>
+        <field name="tz">Asia/Bangkok</field>
+        <field name="groups_id" eval="[(6,0,[ref('group_finance')])]"/>
+    </record>
+    <record id="sample_user_accountant" model="res.users" context="{'no_reset_password':True}">
+        <field name="name">Rina Kartika (Contoh)</field>
+        <field name="login">accountant@contoh.invalid</field>
+        <field name="ss_job_title">Staff Akunting</field>
+        <field name="tz">Asia/Bangkok</field>
+        <field name="groups_id" eval="[(6,0,[ref('group_accountant')])]"/>
+    </record>
+    <record id="sample_badminton1" model="ss.facility">
+        <field name="name">Badminton • Lapangan 1</field>
+        <field name="category">badminton</field>
+        <field name="capacity">4</field>
+        <field name="rate">75000</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_badminton2" model="ss.facility">
+        <field name="name">Badminton • Lapangan 2</field>
+        <field name="category">badminton</field>
+        <field name="capacity">4</field>
+        <field name="rate">75000</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_tennis" model="ss.facility">
+        <field name="name">Tenis • Lapangan A</field>
+        <field name="category">tennis</field>
+        <field name="capacity">4</field>
+        <field name="rate">120000</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_futsal" model="ss.facility">
+        <field name="name">Futsal • Lapangan Utama</field>
+        <field name="category">futsal</field>
+        <field name="capacity">12</field>
+        <field name="rate">250000</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_fitness" model="ss.facility">
+        <field name="name">Fitness • Studio</field>
+        <field name="category">fitness</field>
+        <field name="capacity">20</field>
+        <field name="rate">50000</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_hall" model="ss.facility">
+        <field name="name">Ruang Serbaguna • Graha Singgasana</field>
+        <field name="category">hall</field>
+        <field name="capacity">200</field>
+        <field name="rate">500000</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_facility_archived" model="ss.facility">
+        <field name="name">Studio Aerobik Lama</field>
+        <field name="category">fitness</field>
+        <field name="capacity">15</field>
+        <field name="rate">45000</field>
+        <field name="active" eval="False"/>
+    </record>
+    <record id="sample_customer1" model="ss.customer">
+        <field name="name">Andi Setiawan</field>
+        <field name="phone">081200000101</field>
+        <field name="email">customer1@contoh.invalid</field>
+        <field name="institution"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_customer2" model="ss.customer">
+        <field name="name">Bunga Lestari</field>
+        <field name="phone">081200000102</field>
+        <field name="email">customer2@contoh.invalid</field>
+        <field name="institution"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_customer3" model="ss.customer">
+        <field name="name">Citra Mahardika</field>
+        <field name="phone">081200000103</field>
+        <field name="email">customer3@contoh.invalid</field>
+        <field name="institution">PT Cakrawala (Contoh)</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_customer4" model="ss.customer">
+        <field name="name">Eko Pranoto</field>
+        <field name="phone">081200000104</field>
+        <field name="email">customer4@contoh.invalid</field>
+        <field name="institution">Komunitas Futsal Bandung</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_customer5" model="ss.customer">
+        <field name="name">Farah Azzahra</field>
+        <field name="phone">081200000105</field>
+        <field name="email">customer5@contoh.invalid</field>
+        <field name="institution">SMA Nusantara (Contoh)</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_customer6" model="ss.customer">
+        <field name="name">Gilbert Santoso</field>
+        <field name="phone">081200000106</field>
+        <field name="email">customer6@contoh.invalid</field>
+        <field name="institution"/>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_customer_archived" model="ss.customer">
+        <field name="name">Hana Amelia</field>
+        <field name="phone">081200000107</field>
+        <field name="email">customer_archived@contoh.invalid</field>
+        <field name="institution"/>
+        <field name="active" eval="False"/>
+    </record>
+    <record id="sample_membership1" model="ss.membership">
+        <field name="customer_id" ref="sample_customer1"/>
+        <field name="facility_id" ref="sample_badminton1"/>
+        <field name="date_start">2026-11-01</field>
+        <field name="date_end">2026-11-30</field>
+        <field name="schedule">Selasa &amp; Kamis, 18.00–20.00</field>
+        <field name="state">active</field>
+    </record>
+    <record id="sample_membership2" model="ss.membership">
+        <field name="customer_id" ref="sample_customer2"/>
+        <field name="facility_id" ref="sample_fitness"/>
+        <field name="date_start">2026-11-01</field>
+        <field name="date_end">2026-12-31</field>
+        <field name="schedule">Senin, Rabu, Jumat, 07.00–08.00</field>
+        <field name="state">active</field>
+    </record>
+    <record id="sample_supplier1" model="ss.supplier">
+        <field name="name">CV Segar Sejahtera (Contoh)</field>
+        <field name="category">cafe</field>
+        <field name="contact">Bapak Surya</field>
+        <field name="phone">0220000101</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_supplier2" model="ss.supplier">
+        <field name="name">PT Arena Sportindo (Contoh)</field>
+        <field name="category">sports</field>
+        <field name="contact">Ibu Ratna</field>
+        <field name="phone">0220000102</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_supplier3" model="ss.supplier">
+        <field name="name">CV Mitra Boga (Contoh)</field>
+        <field name="category">cafe</field>
+        <field name="contact">Bapak Hendra</field>
+        <field name="phone">0220000103</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_supplier_archived" model="ss.supplier">
+        <field name="name">CV Sentosa Lama (Contoh)</field>
+        <field name="category">general</field>
+        <field name="contact">Ibu Mira</field>
+        <field name="phone">0220000104</field>
+        <field name="active" eval="False"/>
+    </record>
+    <record id="sample_rice" model="ss.item">
+        <field name="name">Beras premium</field>
+        <field name="unit">kg</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_chicken" model="ss.item">
+        <field name="name">Ayam fillet</field>
+        <field name="unit">kg</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_shuttle" model="ss.item">
+        <field name="name">Shuttlecock turnamen</field>
+        <field name="unit">tabung</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_water" model="ss.item">
+        <field name="name">Air mineral 600 ml</field>
+        <field name="unit">dus</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_item_archived" model="ss.item">
+        <field name="name">Bola model lama</field>
+        <field name="unit">buah</field>
+        <field name="active" eval="False"/>
+    </record>
+    <record id="sample_adult" model="ss.ticket.type">
+        <field name="name">Dewasa • Weekday</field>
+        <field name="price">40000</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_child" model="ss.ticket.type">
+        <field name="name">Anak • Weekday</field>
+        <field name="price">30000</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_weekend" model="ss.ticket.type">
+        <field name="name">Dewasa • Weekend</field>
+        <field name="price">50000</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="sample_ticket_archived" model="ss.ticket.type">
+        <field name="name">Promo Kolam 2025</field>
+        <field name="price">25000</field>
+        <field name="active" eval="False"/>
+    </record>
+    <record id="sample_note1" model="ss.offline.note">
+        <field name="name">CT-20261113-001</field>
+        <field name="kind">booking</field>
+        <field name="recorded_at">2026-11-13 02:00:00</field>
+        <field name="content">Andi memesan Badminton Lapangan 2 tanggal 13 November, 16.00–18.00. Sambungan internet sempat terputus.</field>
+    </record>
+    <record id="sample_note2" model="ss.offline.note">
+        <field name="name">CT-20261113-002</field>
+        <field name="kind">ticket</field>
+        <field name="recorded_at">2026-11-13 02:15:00</field>
+        <field name="content">Penjualan 2 tiket dewasa dan 1 tiket anak, tunai Rp110.000. Cocokkan dengan lembar manual.</field>
+    </record>
+    <record id="sample_note3" model="ss.offline.note">
+        <field name="name">CT-20261113-003</field>
+        <field name="kind">booking</field>
+        <field name="recorded_at">2026-11-13 02:30:00</field>
+        <field name="content">Permintaan Bunga untuk Fitness Studio tanggal 16 November, 07.00–08.00. Belum dimasukkan ke transaksi.</field>
+    </record>
+    <record id="sample_booking1" model="ss.reservation">
+        <field name="kind">booking</field>
+        <field name="customer_id" ref="sample_customer1"/>
+        <field name="facility_id" ref="sample_badminton1"/>
+        <field name="start">2026-11-13 11:00:00</field>
+        <field name="stop">2026-11-13 13:00:00</field>
+        <field name="rate">75000</field>
+        <field name="state">confirmed</field>
+        <field name="booking_type">member</field>
+        <field name="creator_id" ref="sample_user_registration"/>
+    </record>
+    <record id="sample_booking2" model="ss.reservation">
+        <field name="kind">booking</field>
+        <field name="customer_id" ref="sample_customer2"/>
+        <field name="facility_id" ref="sample_fitness"/>
+        <field name="start">2026-11-13 00:00:00</field>
+        <field name="stop">2026-11-13 01:00:00</field>
+        <field name="rate">50000</field>
+        <field name="state">done</field>
+        <field name="booking_type">member</field>
+        <field name="creator_id" ref="sample_user_registration"/>
+    </record>
+    <record id="sample_booking3" model="ss.reservation">
+        <field name="kind">booking</field>
+        <field name="customer_id" ref="sample_customer4"/>
+        <field name="facility_id" ref="sample_futsal"/>
+        <field name="start">2026-11-14 12:00:00</field>
+        <field name="stop">2026-11-14 14:00:00</field>
+        <field name="rate">250000</field>
+        <field name="state">confirmed</field>
+        <field name="booking_type">retail</field>
+        <field name="creator_id" ref="sample_user_registration"/>
+    </record>
+    <record id="sample_booking4" model="ss.reservation">
+        <field name="kind">booking</field>
+        <field name="customer_id" ref="sample_customer6"/>
+        <field name="facility_id" ref="sample_tennis"/>
+        <field name="start">2026-11-14 02:00:00</field>
+        <field name="stop">2026-11-14 04:00:00</field>
+        <field name="rate">120000</field>
+        <field name="state">confirmed</field>
+        <field name="booking_type">retail</field>
+        <field name="creator_id" ref="sample_user_registration"/>
+    </record>
+    <record id="sample_booking5" model="ss.reservation">
+        <field name="kind">booking</field>
+        <field name="customer_id" ref="sample_customer1"/>
+        <field name="facility_id" ref="sample_badminton2"/>
+        <field name="start">2026-11-13 09:00:00</field>
+        <field name="stop">2026-11-13 11:00:00</field>
+        <field name="rate">75000</field>
+        <field name="state">confirmed</field>
+        <field name="booking_type">member</field>
+        <field name="creator_id" ref="sample_user_registration"/>
+        <field name="offline_note_id" ref="sample_note1"/>
+    </record>
+    <record id="sample_booking6" model="ss.reservation">
+        <field name="kind">booking</field>
+        <field name="customer_id" ref="sample_customer2"/>
+        <field name="facility_id" ref="sample_badminton1"/>
+        <field name="start">2026-11-12 08:00:00</field>
+        <field name="stop">2026-11-12 10:00:00</field>
+        <field name="rate">75000</field>
+        <field name="state">cancelled</field>
+        <field name="booking_type">retail</field>
+        <field name="creator_id" ref="sample_user_registration"/>
+        <field name="cancel_reason">Pelanggan berhalangan hadir; slot dibuka kembali.</field>
+    </record>
+    <record id="sample_booking7" model="ss.reservation">
+        <field name="kind">booking</field>
+        <field name="customer_id" ref="sample_customer6"/>
+        <field name="facility_id" ref="sample_tennis"/>
+        <field name="start">2026-11-11 02:00:00</field>
+        <field name="stop">2026-11-11 04:00:00</field>
+        <field name="rate">120000</field>
+        <field name="state">done</field>
+        <field name="booking_type">retail</field>
+        <field name="creator_id" ref="sample_user_registration"/>
+    </record>
+    <record id="sample_booking8" model="ss.reservation">
+        <field name="kind">booking</field>
+        <field name="customer_id" ref="sample_customer4"/>
+        <field name="facility_id" ref="sample_futsal"/>
+        <field name="start">2026-11-10 12:00:00</field>
+        <field name="stop">2026-11-10 14:00:00</field>
+        <field name="rate">250000</field>
+        <field name="state">done</field>
+        <field name="booking_type">retail</field>
+        <field name="creator_id" ref="sample_user_registration"/>
+    </record>
+    <record id="sample_booking9" model="ss.reservation">
+        <field name="kind">booking</field>
+        <field name="customer_id" ref="sample_customer1"/>
+        <field name="facility_id" ref="sample_badminton1"/>
+        <field name="start">2026-11-17 11:00:00</field>
+        <field name="stop">2026-11-17 13:00:00</field>
+        <field name="rate">75000</field>
+        <field name="state">draft</field>
+        <field name="booking_type">member</field>
+        <field name="creator_id" ref="sample_user_registration"/>
+    </record>
+    <record id="sample_event1" model="ss.reservation">
+        <field name="kind">event</field>
+        <field name="customer_id" ref="sample_customer3"/>
+        <field name="facility_id" ref="sample_hall"/>
+        <field name="title">Family Gathering PT Cakrawala</field>
+        <field name="start">2026-11-14 02:00:00</field>
+        <field name="stop">2026-11-14 06:00:00</field>
+        <field name="rate">500000</field>
+        <field name="participants">80</field>
+        <field name="catering_package">Prasmanan Nusantara + snack &amp; air mineral</field>
+        <field name="catering_price">45000</field>
+        <field name="notes">Siapkan proyektor, 2 mikrofon, meja registrasi, dan penanda arah acara. Konsumsi disajikan pukul 12.00.</field>
+        <field name="state">confirmed</field>
+        <field name="creator_id" ref="sample_user_marketing"/>
+        <field name="approver_id" ref="sample_user_manager"/>
+    </record>
+    <record id="sample_event2" model="ss.reservation">
+        <field name="kind">event</field>
+        <field name="customer_id" ref="sample_customer5"/>
+        <field name="facility_id" ref="sample_hall"/>
+        <field name="title">Pertemuan Orang Tua SMA Nusantara</field>
+        <field name="start">2026-11-20 02:00:00</field>
+        <field name="stop">2026-11-20 06:00:00</field>
+        <field name="rate">500000</field>
+        <field name="participants">120</field>
+        <field name="catering_package">Prasmanan Nusantara + snack &amp; air mineral</field>
+        <field name="catering_price">35000</field>
+        <field name="notes">Siapkan proyektor, 2 mikrofon, meja registrasi, dan penanda arah acara. Konsumsi disajikan pukul 12.00.</field>
+        <field name="state">pending</field>
+        <field name="creator_id" ref="sample_user_marketing"/>
+    </record>
+    <record id="sample_event3" model="ss.reservation">
+        <field name="kind">event</field>
+        <field name="customer_id" ref="sample_customer3"/>
+        <field name="facility_id" ref="sample_hall"/>
+        <field name="title">Workshop Kebugaran Karyawan</field>
+        <field name="start">2026-11-08 02:00:00</field>
+        <field name="stop">2026-11-08 06:00:00</field>
+        <field name="rate">500000</field>
+        <field name="participants">50</field>
+        <field name="catering_package">Prasmanan Nusantara + snack &amp; air mineral</field>
+        <field name="catering_price">40000</field>
+        <field name="notes">Siapkan proyektor, 2 mikrofon, meja registrasi, dan penanda arah acara. Konsumsi disajikan pukul 12.00.</field>
+        <field name="state">done</field>
+        <field name="creator_id" ref="sample_user_marketing"/>
+        <field name="approver_id" ref="sample_user_manager"/>
+    </record>
+    <record id="sample_event4" model="ss.reservation">
+        <field name="kind">event</field>
+        <field name="customer_id" ref="sample_customer5"/>
+        <field name="facility_id" ref="sample_hall"/>
+        <field name="title">Rapat Komite Sekolah</field>
+        <field name="start">2026-11-22 02:00:00</field>
+        <field name="stop">2026-11-22 06:00:00</field>
+        <field name="rate">500000</field>
+        <field name="participants">30</field>
+        <field name="catering_package">Prasmanan Nusantara + snack &amp; air mineral</field>
+        <field name="catering_price">25000</field>
+        <field name="notes">Siapkan proyektor, 2 mikrofon, meja registrasi, dan penanda arah acara. Konsumsi disajikan pukul 12.00.</field>
+        <field name="state">draft</field>
+        <field name="creator_id" ref="sample_user_marketing"/>
+    </record>
+    <record id="sample_payment1" model="ss.payment">
+        <field name="reservation_id" ref="sample_booking1"/>
+        <field name="amount">150000</field>
+        <field name="method">transfer</field>
+        <field name="payment_type">settlement</field>
+        <field name="date">2026-11-12</field>
+        <field name="reference">CONTOH-001</field>
+    </record>
+    <record id="sample_payment2" model="ss.payment">
+        <field name="reservation_id" ref="sample_booking2"/>
+        <field name="amount">50000</field>
+        <field name="method">cash</field>
+        <field name="payment_type">settlement</field>
+        <field name="date">2026-11-13</field>
+        <field name="reference">CONTOH-002</field>
+    </record>
+    <record id="sample_payment3" model="ss.payment">
+        <field name="reservation_id" ref="sample_booking3"/>
+        <field name="amount">200000</field>
+        <field name="method">qris</field>
+        <field name="payment_type">dp</field>
+        <field name="date">2026-11-12</field>
+        <field name="reference">CONTOH-003</field>
+    </record>
+    <record id="sample_payment4" model="ss.payment">
+        <field name="reservation_id" ref="sample_booking5"/>
+        <field name="amount">75000</field>
+        <field name="method">cash</field>
+        <field name="payment_type">dp</field>
+        <field name="date">2026-11-13</field>
+        <field name="reference">CONTOH-004</field>
+    </record>
+    <record id="sample_payment5" model="ss.payment">
+        <field name="reservation_id" ref="sample_booking7"/>
+        <field name="amount">240000</field>
+        <field name="method">transfer</field>
+        <field name="payment_type">settlement</field>
+        <field name="date">2026-11-11</field>
+        <field name="reference">CONTOH-005</field>
+    </record>
+    <record id="sample_payment6" model="ss.payment">
+        <field name="reservation_id" ref="sample_booking8"/>
+        <field name="amount">500000</field>
+        <field name="method">transfer</field>
+        <field name="payment_type">settlement</field>
+        <field name="date">2026-11-10</field>
+        <field name="reference">CONTOH-006</field>
+    </record>
+    <record id="sample_payment7" model="ss.payment">
+        <field name="reservation_id" ref="sample_event1"/>
+        <field name="amount">2000000</field>
+        <field name="method">transfer</field>
+        <field name="payment_type">dp</field>
+        <field name="date">2026-11-10</field>
+        <field name="reference">CONTOH-007</field>
+    </record>
+    <record id="sample_payment8" model="ss.payment">
+        <field name="reservation_id" ref="sample_event3"/>
+        <field name="amount">4000000</field>
+        <field name="method">transfer</field>
+        <field name="payment_type">settlement</field>
+        <field name="date">2026-11-08</field>
+        <field name="reference">CONTOH-008</field>
+    </record>
+    <record id="sample_session1" model="ss.cash.session">
+        <field name="date">2026-11-13</field>
+        <field name="cashier_id" ref="sample_user_cashier"/>
+    </record>
+    <record id="sample_session2" model="ss.cash.session">
+        <field name="date">2026-11-12</field>
+        <field name="cashier_id" ref="sample_user_cashier"/>
+    </record>
+    <record id="sample_sale1" model="ss.ticket.sale">
+        <field name="session_id" ref="sample_session1"/>
+        <field name="date">2026-11-13 03:01:00</field>
+        <field name="method">cash</field>
+        <field name="offline_note_id" ref="sample_note2"/>
+        <field name="line_ids" eval="[(0,0,{'ticket_type_id':ref('sample_adult'),'quantity':2,'price':40000}),(0,0,{'ticket_type_id':ref('sample_child'),'quantity':1,'price':30000}),]"/>
+    </record>
+    <record id="sample_sale2" model="ss.ticket.sale">
+        <field name="session_id" ref="sample_session1"/>
+        <field name="date">2026-11-13 03:02:00</field>
+        <field name="method">qris</field>
+        <field name="line_ids" eval="[(0,0,{'ticket_type_id':ref('sample_adult'),'quantity':4,'price':40000}),]"/>
+    </record>
+    <record id="sample_sale3" model="ss.ticket.sale">
+        <field name="session_id" ref="sample_session1"/>
+        <field name="date">2026-11-13 03:03:00</field>
+        <field name="method">cash</field>
+        <field name="line_ids" eval="[(0,0,{'ticket_type_id':ref('sample_child'),'quantity':3,'price':30000}),]"/>
+    </record>
+    <record id="sample_sale4" model="ss.ticket.sale">
+        <field name="session_id" ref="sample_session2"/>
+        <field name="date">2026-11-12 03:04:00</field>
+        <field name="method">cash</field>
+        <field name="line_ids" eval="[(0,0,{'ticket_type_id':ref('sample_adult'),'quantity':10,'price':40000}),(0,0,{'ticket_type_id':ref('sample_child'),'quantity':6,'price':30000}),]"/>
+    </record>
+    <record id="sample_sale5" model="ss.ticket.sale">
+        <field name="session_id" ref="sample_session2"/>
+        <field name="date">2026-11-12 03:05:00</field>
+        <field name="method">qris</field>
+        <field name="line_ids" eval="[(0,0,{'ticket_type_id':ref('sample_adult'),'quantity':5,'price':40000}),]"/>
+    </record>
+    <record id="sample_session2" model="ss.cash.session">
+        <field name="state">closed</field>
+        <field name="cash_received">570000</field>
+        <field name="notes">Selisih kurang Rp10.000; menunggu pemeriksaan Staff Keuangan.</field>
+    </record>
+    <record id="sample_session1" model="ss.cash.session">
+        <field name="cash_received">200000</field>
+    </record>
+    <record id="sample_note2" model="ss.offline.note">
+        <field name="state">verified</field>
+        <field name="checker_id" ref="sample_user_supervisor"/>
+        <field name="verification_notes">Nomor 001–003 sesuai lembar manual. Catatan 003 masih menunggu input Registrasi.</field>
+    </record>
+    <record id="sample_purchase1" model="ss.purchase">
+        <field name="supplier_id" ref="sample_supplier1"/>
+        <field name="division">cafe</field>
+        <field name="state">pending</field>
+        <field name="date">2026-11-13</field>
+        <field name="notes">Contoh permintaan untuk kebutuhan operasional dan persiapan acara.</field>
+        <field name="requester_id" ref="sample_user_administration"/>
+        <field name="line_ids" eval="[(0,0,{'item_id':ref('sample_rice'),'quantity':25,'price':15000}),(0,0,{'item_id':ref('sample_chicken'),'quantity':15,'price':55000}),(0,0,{'item_id':ref('sample_water'),'quantity':10,'price':45000}),]"/>
+    </record>
+    <record id="sample_purchase2" model="ss.purchase">
+        <field name="supplier_id" ref="sample_supplier2"/>
+        <field name="division">facility</field>
+        <field name="state">approved</field>
+        <field name="date">2026-11-12</field>
+        <field name="notes">Contoh permintaan untuk kebutuhan operasional dan persiapan acara.</field>
+        <field name="requester_id" ref="sample_user_administration"/>
+        <field name="approver_id" ref="sample_user_manager"/>
+        <field name="line_ids" eval="[(0,0,{'item_id':ref('sample_shuttle'),'quantity':12,'price':125000}),]"/>
+    </record>
+    <record id="sample_purchase3" model="ss.purchase">
+        <field name="supplier_id" ref="sample_supplier3"/>
+        <field name="division">cafe</field>
+        <field name="state">booked</field>
+        <field name="date">2026-11-05</field>
+        <field name="notes">Contoh permintaan untuk kebutuhan operasional dan persiapan acara.</field>
+        <field name="requester_id" ref="sample_user_administration"/>
+        <field name="approver_id" ref="sample_user_manager"/>
+        <field name="accountant_id" ref="sample_user_accountant"/>
+        <field name="booked_date">2026-11-06</field>
+        <field name="reference">INV-CONTOH-003</field>
+        <field name="line_ids" eval="[(0,0,{'item_id':ref('sample_rice'),'quantity':25,'price':16000}),(0,0,{'item_id':ref('sample_chicken'),'quantity':15,'price':57000}),]"/>
+    </record>
+    <record id="sample_purchase4" model="ss.purchase">
+        <field name="supplier_id" ref="sample_supplier1"/>
+        <field name="division">cafe</field>
+        <field name="state">draft</field>
+        <field name="date">2026-11-13</field>
+        <field name="notes">Contoh permintaan untuk kebutuhan operasional dan persiapan acara.</field>
+        <field name="requester_id" ref="sample_user_administration"/>
+        <field name="line_ids" eval="[(0,0,{'item_id':ref('sample_rice'),'quantity':10,'price':14500}),]"/>
+    </record>
+    <record id="sample_lead1" model="ss.lead">
+        <field name="name">SMA Bina Prestasi (Contoh)</field>
+        <field name="contact">Ibu Maya</field>
+        <field name="phone">081200000201</field>
+        <field name="source">school</field>
+        <field name="followup_date">2026-11-14</field>
+        <field name="state">interested</field>
+        <field name="owner_id" ref="sample_user_marketing"/>
+    </record>
+    <record id="sample_lead2" model="ss.lead">
+        <field name="name">PT Harmoni Digital (Contoh)</field>
+        <field name="contact">Bapak Arif</field>
+        <field name="phone">081200000202</field>
+        <field name="source">company</field>
+        <field name="followup_date">2026-11-16</field>
+        <field name="state">contacted</field>
+        <field name="owner_id" ref="sample_user_marketing"/>
+    </record>
+    <record id="sample_lead3" model="ss.lead">
+        <field name="name">Komunitas Renang Ceria (Contoh)</field>
+        <field name="contact">Ibu Rani</field>
+        <field name="phone">081200000203</field>
+        <field name="source">referral</field>
+        <field name="followup_date">2026-11-13</field>
+        <field name="state">new</field>
+        <field name="owner_id" ref="sample_user_marketing"/>
+    </record>
+    <record id="sample_lead4" model="ss.lead">
+        <field name="name">Universitas Cendekia (Contoh)</field>
+        <field name="contact">Bapak Bayu</field>
+        <field name="phone">081200000204</field>
+        <field name="source">visit</field>
+        <field name="followup_date">2026-11-18</field>
+        <field name="state">new</field>
+        <field name="owner_id" ref="sample_user_marketing"/>
+    </record>
+    <record id="sample_followup1" model="ss.followup">
+        <field name="lead_id" ref="sample_lead1"/>
+        <field name="date">2026-11-10</field>
+        <field name="user_id" ref="sample_user_marketing"/>
+        <field name="result">Tertarik paket kegiatan olahraga 100 siswa. Meminta rincian harga dan jadwal ruang serbaguna.</field>
+    </record>
+    <record id="sample_followup2" model="ss.followup">
+        <field name="lead_id" ref="sample_lead1"/>
+        <field name="date">2026-11-12</field>
+        <field name="user_id" ref="sample_user_marketing"/>
+        <field name="result">Penawaran sudah dikirim oleh tim marketing. Follow-up keputusan pada 14 November.</field>
+    </record>
+    <record id="sample_report" model="ss.monthly.report">
+        <field name="period">2026-11-01</field>
+    </record>
+    <function model="ss.monthly.report" name="initialize_sample_report"/>
+</odoo>

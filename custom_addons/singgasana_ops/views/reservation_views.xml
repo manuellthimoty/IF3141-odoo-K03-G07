@@ -1,0 +1,339 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_reservation_tree" model="ir.ui.view">
+        <field name="name">ss.reservation.tree</field>
+        <field name="model">ss.reservation</field>
+        <field name="arch" type="xml">
+            <tree decoration-muted="state in ['cancelled','rejected']">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="facility_id"/>
+                <field name="start"/>
+                <field name="stop"/>
+                <field name="total" sum="Total tagihan"/>
+                <field name="balance" sum="Sisa tagihan"/>
+                <field name="payment_state" widget="badge" decoration-success="payment_state == 'paid'" decoration-warning="payment_state == 'partial'"/>
+                <field name="state" widget="badge" decoration-danger="state in ['cancelled','rejected']" decoration-success="state == 'confirmed'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_reservation_search" model="ir.ui.view">
+        <field name="name">ss.reservation.search</field>
+        <field name="model">ss.reservation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="facility_id"/>
+                <field name="offline_note_id"/>
+                <filter name="pending" string="Menunggu persetujuan" domain="[('state','=','pending')]"/>
+                <filter name="confirmed" string="Dikonfirmasi" domain="[('state','=','confirmed')]"/>
+                <filter name="cancelled" string="Dibatalkan" domain="[('state','=','cancelled')]"/>
+                <filter name="unpaid" string="Belum lunas" domain="[('payment_state','!=','paid')]"/>
+                <filter name="date" string="Tanggal booking" date="start"/>
+                <group expand="0" string="Kelompokkan">
+                    <filter name="by_facility" string="Fasilitas" context="{'group_by':'facility_id'}"/>
+                    <filter name="by_payment" string="Status pembayaran" context="{'group_by':'payment_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="view_reservation_form" model="ir.ui.view">
+        <field name="name">ss.reservation.form</field>
+        <field name="model">ss.reservation</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_confirm" type="object" string="Konfirmasi booking" class="btn-primary" invisible="kind != 'booking' or state != 'draft'" groups="singgasana_ops.group_registration,singgasana_ops.group_manager"/>
+                    <button name="action_submit" type="object" string="Ajukan persetujuan" class="btn-primary" invisible="kind != 'event' or state != 'draft'" groups="singgasana_ops.group_marketing,singgasana_ops.group_manager"/>
+                    <button name="action_approve" type="object" string="Setujui acara" class="btn-primary" invisible="kind != 'event' or state != 'pending'" groups="singgasana_ops.group_manager"/>
+                    <button name="action_payment" type="object" string="Catat pembayaran" class="btn-primary" invisible="state not in ['confirmed','done'] or balance &lt;= 0" groups="singgasana_ops.group_registration,singgasana_ops.group_administration,singgasana_ops.group_manager"/>
+                    <button name="action_finish" type="object" string="Tandai selesai" invisible="state != 'confirmed'" groups="singgasana_ops.group_registration,singgasana_ops.group_marketing,singgasana_ops.group_manager"/>
+                    <button name="action_cancel_wizard" type="object" string="Batalkan / tolak" invisible="state not in ['draft','pending','confirmed']" groups="singgasana_ops.group_registration,singgasana_ops.group_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <div class="text-muted">SINGGASANA · RESERVASI</div>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Pelanggan &amp; layanan">
+                            <field name="kind"/>
+                            <field name="customer_id"/>
+                            <field name="facility_id" domain="[('category','=','hall')] if kind == 'event' else [('category','!=','hall')]"/>
+                            <field name="booking_type" invisible="kind != 'booking'"/>
+                            <field name="title" invisible="kind != 'event'"/>
+                        </group>
+                        <group string="Jadwal &amp; tarif">
+                            <field name="start"/>
+                            <field name="stop"/>
+                            <field name="duration" widget="float_time"/>
+                            <field name="rate"/>
+                        </group>
+                    </group>
+                    <group invisible="kind != 'event'" string="Kebutuhan acara &amp; katering">
+                        <field name="participants"/>
+                        <field name="catering_package"/>
+                        <field name="catering_price"/>
+                        <field name="notes"/>
+                    </group>
+                    <group string="Ringkasan pembayaran">
+                        <field name="total"/>
+                        <field name="paid"/>
+                        <field name="balance"/>
+                        <field name="payment_state" widget="badge"/>
+                    </group>
+                    <notebook>
+                        <page string="Pembayaran" groups="singgasana_ops.group_manager,singgasana_ops.group_registration,singgasana_ops.group_administration,singgasana_ops.group_finance">
+                            <field name="payment_ids" readonly="1"/>
+                        </page>
+                        <page string="Pencatatan &amp; pembatalan">
+                            <group string="">
+                                <field name="creator_id"/>
+                                <field name="approver_id"/>
+                                <field name="offline_note_id"/>
+                                <field name="cancel_reason"/>
+                            </group>
+                        </page>
+                    </notebook>
+                    <field name="currency_id" invisible="1"/>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="view_reservation_calendar" model="ir.ui.view">
+        <field name="name">ss.reservation.calendar</field>
+        <field name="model">ss.reservation</field>
+        <field name="arch" type="xml">
+            <calendar string="Jadwal fasilitas" date_start="start" date_stop="stop" color="facility_id" mode="week" event_open_popup="true" quick_create="false">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="facility_id" filters="1"/>
+                <field name="kind"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="action_bookings" model="ir.actions.act_window">
+        <field name="name">Booking fasilitas</field>
+        <field name="res_model">ss.reservation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('kind','=','booking')]</field>
+        <field name="context">{'default_kind':'booking'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="action_events" model="ir.actions.act_window">
+        <field name="name">Pemesanan acara &amp; katering</field>
+        <field name="res_model">ss.reservation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('kind','=','event')]</field>
+        <field name="context">{'default_kind':'event'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="action_event_preparation" model="ir.actions.act_window">
+        <field name="name">Persiapan acara disetujui</field>
+        <field name="res_model">ss.reservation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('kind','=','event'),('state','in',['confirmed','done'])]</field>
+        <field name="context">{'create':False,'edit':False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="action_schedule" model="ir.actions.act_window">
+        <field name="name">Jadwal &amp; ketersediaan</field>
+        <field name="res_model">ss.reservation</field>
+        <field name="view_mode">calendar,tree,form</field>
+        <field name="domain">[('state','in',['confirmed','done'])]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="action_payment_status" model="ir.actions.act_window">
+        <field name="name">Status pembayaran pelanggan</field>
+        <field name="res_model">ss.reservation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('state','in',['confirmed','done'])]</field>
+        <field name="context">{'create':False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="action_event_approvals" model="ir.actions.act_window">
+        <field name="name">Persetujuan acara</field>
+        <field name="res_model">ss.reservation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('kind','=','event'),('state','=','pending')]</field>
+        <field name="context">{'create':False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_cancel_wizard_form" model="ir.ui.view">
+        <field name="name">ss.cancel_wizard.form</field>
+        <field name="model">ss.cancel.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Konfirmasi pembatalan">
+                <group>
+                    <field name="reservation_id"/>
+                    <field name="reason" placeholder="Tuliskan alasan pembatalan atau penolakan"/>
+                </group>
+                <div class="text-muted mb-3">Riwayat reservasi tetap tersimpan. Slot akan tersedia kembali setelah pembatalan dikonfirmasi.</div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Konfirmasi pembatalan / penolakan" class="btn-primary"/>
+                    <button string="Kembali" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_payment_tree" model="ir.ui.view">
+        <field name="name">ss.payment.tree</field>
+        <field name="model">ss.payment</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="reservation_id"/>
+                <field name="customer_id"/>
+                <field name="payment_type"/>
+                <field name="method"/>
+                <field name="amount" sum="Total penerimaan"/>
+                <field name="receiver_id"/>
+                <field name="currency_id" column_invisible="True"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_payment_search" model="ir.ui.view">
+        <field name="name">ss.payment.search</field>
+        <field name="model">ss.payment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="reservation_id"/>
+                <field name="customer_id"/>
+                <filter name="date" string="Tanggal bayar" date="date"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_payment_form" model="ir.ui.view">
+        <field name="name">ss.payment.form</field>
+        <field name="model">ss.payment</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header/>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Referensi transaksi">
+                            <field name="reservation_id"/>
+                            <field name="date"/>
+                            <field name="receiver_id"/>
+                        </group>
+                        <group string="Pembayaran diterima">
+                            <field name="amount"/>
+                            <field name="payment_type"/>
+                            <field name="method"/>
+                            <field name="reference"/>
+                        </group>
+                    </group>
+                    <field name="currency_id" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_payments" model="ir.actions.act_window">
+        <field name="name">Riwayat penerimaan pembayaran</field>
+        <field name="res_model">ss.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_preparation_form" model="ir.ui.view">
+        <field name="name">ss.reservation.preparation.form</field>
+        <field name="model">ss.reservation</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <form string="Persiapan acara" create="false" edit="false" delete="false" class="ss_ops">
+                <sheet>
+                    <div class="oe_title">
+                        <div class="text-muted">PERSIAPAN RUANGAN DAN KONSUMSI</div>
+                        <h1>
+                            <field name="title"/>
+                        </h1>
+                        <field name="name"/>
+                    </div>
+                    <group>
+                        <group string="Pemesan dan jadwal">
+                            <field name="customer_id"/>
+                            <field name="facility_id"/>
+                            <field name="start"/>
+                            <field name="stop"/>
+                        </group>
+                        <group string="Persetujuan">
+                            <field name="state" widget="badge"/>
+                            <field name="approver_id"/>
+                            <field name="participants"/>
+                        </group>
+                    </group>
+                    <group string="Kebutuhan konsumsi">
+                        <field name="catering_package"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_preparation_tree" model="ir.ui.view">
+        <field name="name">ss.reservation.preparation.tree</field>
+        <field name="model">ss.reservation</field>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false" default_order="start asc">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="customer_id"/>
+                <field name="facility_id"/>
+                <field name="start"/>
+                <field name="participants"/>
+                <field name="catering_package"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+    <record id="action_view_preparation_tree" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_preparation_tree"/>
+        <field name="act_window_id" ref="action_event_preparation"/>
+    </record>
+    <record id="action_view_preparation_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_preparation_form"/>
+        <field name="act_window_id" ref="action_event_preparation"/>
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+.ss_ops {
+    .oe_title h1 { color: #185c57; }
+    .ss_metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+    .ss_metric { background: #f0f7f5; border: 1px solid #d4e7e1; border-radius: 10px; padding: 20px; }
+    .ss_metric > span { color: #477269; font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+    .ss_metric .o_field_widget { display: block; font-size: 30px; font-weight: 600; color: #185c57; margin-top: 8px; }
+}
+.ss_report_card { border-top: 4px solid #23776b !important; padding: 24px !important; min-width: 340px; }
+@media (max-width: 767px) { .ss_ops .ss_metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

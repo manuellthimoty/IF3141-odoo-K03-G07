@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_offline_tree" model="ir.ui.view">
+        <field name="name">ss.offline.tree</field>
+        <field name="model">ss.offline.note</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="recorded_at"/>
+                <field name="user_id"/>
+                <field name="reservation_id"/>
+                <field name="sale_id"/>
+                <field name="state" widget="badge"/>
+                <field name="checker_id"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_offline_search" model="ir.ui.view">
+        <field name="name">ss.offline.search</field>
+        <field name="model">ss.offline.note</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="kind"/>
+                <filter name="unchecked" string="Belum diperiksa" domain="[('state','!=','verified')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_offline_form" model="ir.ui.view">
+        <field name="name">ss.offline.form</field>
+        <field name="model">ss.offline.note</field>
+        <field name="arch" type="xml">
+            <form class="ss_ops">
+                <header>
+                    <button name="action_input" type="object" string="Masukkan / buka transaksi" class="btn-primary" groups="singgasana_ops.group_registration,singgasana_ops.group_cashier,singgasana_ops.group_manager"/>
+                    <button name="action_verify" type="object" string="Sahkan pemeriksaan" invisible="state != 'entered'" groups="singgasana_ops.group_supervisor,singgasana_ops.group_manager"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="CT-20261113-001"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Lembar catatan manual">
+                            <field name="kind"/>
+                            <field name="recorded_at"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Hasil input &amp; pemeriksaan">
+                            <field name="reservation_id"/>
+                            <field name="sale_id"/>
+                            <field name="checker_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="content"/>
+                        <field name="verification_notes"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_offline_notes" model="ir.actions.act_window">
+        <field name="name">Catatan sementara &amp; pemeriksaan</field>
+        <field name="res_model">ss.offline.note</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="action_archived_customers" model="ir.actions.act_window">
+        <field name="name">Pulihkan pelanggan terarsip</field>
+        <field name="res_model">ss.customer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('active','=',False)]</field>
+        <field name="context">{'active_test':False,'create':False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="action_archived_suppliers" model="ir.actions.act_window">
+        <field name="name">Pulihkan supplier terarsip</field>
+        <field name="res_model">ss.supplier</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('active','=',False)]</field>
+        <field name="context">{'active_test':False,'create':False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="action_archived_facilities" model="ir.actions.act_window">
+        <field name="name">Pulihkan fasilitas terarsip</field>
+        <field name="res_model">ss.facility</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('active','=',False)]</field>
+        <field name="context">{'active_test':False,'create':False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="action_archived_items" model="ir.actions.act_window">
+        <field name="name">Pulihkan barang terarsip</field>
+        <field name="res_model">ss.item</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('active','=',False)]</field>
+        <field name="context">{'active_test':False,'create':False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="action_archived_tickets" model="ir.actions.act_window">
+        <field name="name">Pulihkan jenis tiket terarsip</field>
+        <field name="res_model">ss.ticket.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('active','=',False)]</field>
+        <field name="context">{'active_test':False,'create':False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Belum ada data</p>
+            <p>Gunakan tombol New untuk menambahkan data.</p>
+        </field>
+    </record>
+    <record id="view_users_job" model="ir.ui.view">
+        <field name="name">res.users.singgasana.job</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <group string="Jabatan dan akses operasional Singgasana" groups="base.group_system">
+                    <field name="ss_job_title"/>
+                    <field name="ss_role_ids" widget="many2many_tags" options="{'no_create': True, 'no_open': True}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_users" model="ir.actions.act_window">
+        <field name="name">Akun pegawai &amp; keamanan</field>
+        <field name="res_model">res.users</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('share','=',False)]</field>
+    </record>
+    <record id="action_groups" model="ir.actions.act_window">
+        <field name="name">Grup hak akses Singgasana</field>
+        <field name="res_model">res.groups</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain" eval="[('category_id','=',ref('category_singgasana'))]"/>
+    </record>
+    <record id="action_view_users_tree" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="base.view_users_tree"/>
+        <field name="act_window_id" ref="action_users"/>
+    </record>
+    <record id="action_view_users_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="base.view_users_form"/>
+        <field name="act_window_id" ref="action_users"/>
+    </record>
+</odoo>
