@@ -2,6 +2,16 @@
 
 Template tugas besar IF3141: Odoo 17 + PostgreSQL 16 lewat Docker. Yang Anda buat adalah **modul (addon)** Odoo. Contoh modul yang benar ada di `custom_addons/starter_cats`.
 
+## Singgasana SRC — Milestone 4 bagian I.7
+
+Modul **Singgasana SRC** sudah dipasang di Odoo lokal untuk spesifikasi layar
+sistem operasional Singgasana Sports and Recreation Centre. Buka
+http://localhost:8069 lalu pilih **Singgasana SRC** melalui ikon aplikasi.
+
+- [Dokumen I.7 dan 41 screenshot untuk 18 use case](docs/i7/README.md)
+- [Panduan modul, instalasi dan pengujian](custom_addons/singgasana_ops/README.md)
+- [Pemetaan data contoh](DATA.md)
+
 ## Prasyarat
 
 - Docker (Docker Desktop di Windows/Mac) dan Git

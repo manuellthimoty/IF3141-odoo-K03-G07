@@ -64,7 +64,7 @@
                             <field name="reference"/>
                         </group>
                     </group>
-                    <field name="line_ids" readonly="state != 'draft'"/>
+                    <field name="line_ids" readonly="state != 'draft'" context="{'tree_view_ref': 'singgasana_ops.view_purchase_line_tree'}"/>
                     <group class="oe_subtotal_footer">
                         <field name="total"/>
                     </group>
